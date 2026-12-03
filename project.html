@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f8bbd0">
+    <title>Для тебя ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            color: #4a148c;
+            text-align: center;
+            padding: 16px;
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 24px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+        .date {
+            font-size: 1.1em;
+            color: #880e4f;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-transform: capitalize;
+        }
+        h1 {
+            font-size: 2em;
+            margin: 12px 0 20px 0;
+            color: #ad1457;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            line-height: 1.2;
+        }
+        .wish-box {
+            background: #fff0f5;
+            border-left: 5px solid #f06292;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.15em;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 18px;
+            color: #5d4037;
+            min-height: 70px;
+        }
+        .weather-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 12px;
+            background: #e1f5fe;
+            padding: 16px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            color: #01579b;
+            font-weight: 500;
+        }
+        .weather-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+        }
+        .weather-icon {
+            font-size: 2em;
+            margin-bottom: 4px;
+        }
+        .footer {
+            font-size: 0.8em;
+            color: #880e4f;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+        .loading {
+            color: #888;
+            font-style: italic;
+            width: 100%;
+        }
+
+        /* Сердечки */
+        .heart {
+            position: fixed;
+            top: -60px;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+            user-select: none;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Адаптив под телефон */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                justify-content: flex-start;
+                padding-top: 20px;
+            }
+            .container {
+                padding: 18px 14px;
+                border-radius: 16px;
+            }
+            h1 {
+                font-size: 1.5em;
+                margin: 10px 0 16px 0;
+            }
+            .date {
+                font-size: 0.95em;
+            }
+            .wish-box {
+                font-size: 1em;
+                padding: 14px;
+            }
+            .weather-box {
+                padding: 12px;
+                gap: 8px;
+            }
+            .weather-item {
+                min-width: 50px;
+                font-size: 0.9em;
+            }
+            .weather-icon {
+                font-size: 1.6em;
+            }
+            .heart {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="date" id="currentDate"></div>
+    <h1>Доброе утро, любимая ❤️</h1>
+    <div class="wish-box" id="dailyWish">
+        Загрузка пожелания...
+    </div>
+    <div class="weather-box" id="weatherBox">
+        <div class="loading">Загрузка погоды в Москве...</div>
+    </div>
+    <div class="footer">Сделано с любовью для тебя</div>
+</div>
+
+<script>
+    // ==========================================
+    // 1. ДАТА
+    // ==========================================
+    function updateDate() {
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateStr = now.toLocaleDateString('ru-RU', options);
+        document.getElementById('currentDate').textContent = dateStr;
+    }
+    updateDate();
+
+    // ==========================================
+    // 2. ПОЖЕЛАНИЯ
+    // ==========================================
+    const wishes = [
+        "Пусть этот день принесёт тебе столько же радости, сколько ты приносишь мне каждый день. Ты — моё самое лучшее утро!",
+        "Желаю тебе сегодня лёгких пар, вкусного кофе и чтобы всё получалось само собой. Помни, я всегда на твоей стороне.",
+        "Ты самая красивая, самая умная и самая любимая. Пусть сегодняшний день улыбнётся тебе так же, как я улыбаюсь, думая о тебе.",
+        "Не забывай пить водичку и отдыхать. Ты у меня трудяга, но твоё здоровье важнее всего. Хорошего дня, солнышко!",
+        "Сегодня отличный день, чтобы сделать что-то приятное для себя. Я в тебя верю и крепко обнимаю!",
+        "Пусть все сегодняшние задачи решаются легко, а вечером будет время на что-то тёплое и уютное. Скучаю!",
+        "Ты — моё вдохновение. Желаю тебе сегодня почувствовать себя самой счастливой. Я очень тебя люблю."
+    ];
+
+    function setDailyWish() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        const dayOfYear = Math.floor(diff / oneDay);
+        const index = dayOfYear % wishes.length;
+        document.getElementById('dailyWish').textContent = wishes[index];
+    }
+    setDailyWish();
+
+    // ==========================================
+    // 3. ПОГОДА В МОСКВЕ
+    // ==========================================
+    const lat = 55.7558;
+    const lon = 37.6173;
+
+    async function fetchWeather() {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Europe/Moscow`;
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            if (data.current) {
+                const temp = data.current.temperature_2m;
+                const wind = data.current.wind_speed_10m;
+                const humidity = data.current.relative_humidity_2m;
+                const code = data.current.weather_code;
+
+                let desc = "Ясно"; let icon = "☀️";
+                if (code === 1 || code === 2 || code === 3) { desc = "Облачно"; icon = "⛅"; }
+                if (code >= 45 && code <= 48) { desc = "Туман"; icon = "🌫️"; }
+                if (code >= 51 && code <= 67) { desc = "Дождь"; icon = "🌧️"; }
+                if (code >= 71 && code <= 77) { desc = "Снег"; icon = "❄️"; }
+                if (code >= 80 && code <= 82) { desc = "Ливень"; icon = "🌦️"; }
+                if (code >= 95) { desc = "Гроза"; icon = "⛈️"; }
+
+                document.getElementById('weatherBox').innerHTML = `
+                    <div class="weather-item">
+                        <div class="weather-icon">${icon}</div>
+                        <div>${desc}</div>
+                    </div>
+                    <div class="weather-item">
+                        <div style="font-size: 1.4em; font-weight: bold;">${temp}°C</div>
+                        <div>Температура</div>
+                    </div>
+                    <div class="weather-item">
+                        <div style="font-size: 1.1em;">💨 ${wind} м/с</div>
+                        <div>Ветер</div>
+                    </div>
+                    <div class="weather-item">
+                        <div style="font-size: 1.1em;">💧 ${humidity}%</div>
+                        <div>Влажность</div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('weatherBox').innerHTML = '<div class="loading">Не удалось загрузить данные о погоде.</div>';
+            }
+        } catch (error) {
+            console.error('Ошибка погоды:', error);
+            document.getElementById('weatherBox').innerHTML = '<div class="loading">Ошибка соединения с погодой.</div>';
+        }
+    }
+    fetchWeather();
+    setInterval(fetchWeather, 30 * 60 * 1000);
+
+    // ==========================================
+    // 4. СЕРДЕЧКИ ПРИ ОТКРЫТИИ
+    // ==========================================
+    const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💞', '🩷'];
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (16 + Math.random() * 20) + 'px';
+        const duration = 4 + Math.random() * 4; // 4-8 секунд
+        heart.style.animationDuration = duration + 's';
+        heart.style.opacity = 0.7 + Math.random() * 0.3;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000 + 500);
+    }
+
+    // При открытии — запускаем "салют" из сердечек
+    function startHeartsBurst() {
+        // Плавно выпускаем сердечки в течение первых 3 секунд
+        let count = 0;
+        const total = 25;
+        const interval = setInterval(() => {
+            createHeart();
+            count++;
+            if (count >= total) clearInterval(interval);
+        }, 120);
+    }
+
+    // Плюс фоновые сердечки, чтобы было живо
+    setInterval(() => {
+        if (document.visibilityState === 'visible') {
+            createHeart();
+        }
+    }, 1500);
+
+    // Запускаем при загрузке
+    window.addEventListener('load', startHeartsBurst);
+
+    // ==========================================
+    // 5. ОБНОВЛЕНИЕ ДАТЫ И ПОЖЕЛАНИЯ РАЗ В ЧАС
+    // ==========================================
+    setInterval(() => {
+        updateDate();
+        setDailyWish();
+    }, 60 * 60 * 1000);
+</script>
+</body>
+</html>
